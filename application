@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>P.HOSPI — Accompagnement post-hospitalisation</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #F5F1EB;
+    --white:     #FDFBF8;
+    --navy:      #1A2B3C;
+    --navy-mid:  #2E4560;
+    --blue:      #3B6EA5;
+    --blue-light:#C8DBF0;
+    --blue-pale: #EBF2FA;
+    --amber:     #D4893A;
+    --amber-light:#F5DEC0;
+    --slate:     #5C7080;
+    --line:      #DDD8D1;
+    --red:       #C0392B;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lora', serif;
+    background: var(--bg);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 52px;
+    background: rgba(245,241,235,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    text-decoration: none;
+  }
+
+  .logo-mark {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .logo-mark .p { color: var(--blue); }
+  .logo-mark .dot { color: var(--amber); }
+  .logo-mark .hospi { color: var(--navy); }
+
+  .logo-tagline {
+    font-family: 'Lora', serif;
+    font-size: 0.65rem;
+    font-style: italic;
+    color: var(--slate);
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+    line-height: 1.3;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--slate);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  .nav-cta {
+    background: var(--navy) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 6px;
+    font-size: 0.78rem !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--blue) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 110px 52px 70px;
+    gap: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Geometric background accent */
+  .hero-bg-shape {
+    position: absolute;
+    top: 0; right: 0;
+    width: 45vw;
+    height: 100%;
+    background: var(--blue-pale);
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+
+  .hero-text {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid var(--line);
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--slate);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 4.8vw, 4.2rem);
+    line-height: 1.08;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 8px;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title-italic {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 4vw, 3.6rem);
+    color: var(--blue);
+    letter-spacing: -0.01em;
+    display: block;
+    margin-bottom: 28px;
+    animation: fadeUp 0.7s 0.15s ease both;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    line-height: 1.78;
+    color: var(--slate);
+    max-width: 460px;
+    margin-bottom: 44px;
+    font-weight: 400;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--navy);
+    color: white;
+    padding: 14px 30px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-primary:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(59,110,165,0.3);
+  }
+
+  .btn-outline {
+    border: 2px solid var(--navy);
+    color: var(--navy);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: all 0.25s;
+  }
+  .btn-outline:hover {
+    background: var(--navy);
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+
+  .stat-item { display: flex; flex-direction: column; }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.03em;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--slate);
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1s 0.3s ease both;
+  }
+
+  .card-stack {
+    position: relative;
+    height: 500px;
+  }
+
+  .profile-card {
+    position: absolute;
+    background: white;
+    border-radius: 12px;
+    padding: 26px;
+    box-shadow: 0 2px 24px rgba(26,43,60,0.1);
+    animation: float 7s ease-in-out infinite;
+  }
+
+  .profile-card.main {
+    top: 30px; left: 20px;
+    width: 310px;
+    z-index: 3;
+    border-top: 3px solid var(--blue);
+  }
+
+  .profile-card.secondary {
+    bottom: 50px; right: 10px;
+    width: 270px;
+    z-index: 2;
+    animation-delay: -3.5s;
+    border-top: 3px solid var(--amber);
+  }
+
+  .profile-card.accent {
+    top: 20px; right: 0;
+    width: 190px;
+    background: var(--navy);
+    z-index: 4;
+    animation-delay: -1.8s;
+    border-radius: 12px;
+  }
+
+  .card-chip {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 14px;
+  }
+
+  .profile-card.main .card-chip { background: var(--blue-pale); color: var(--blue); }
+  .profile-card.secondary .card-chip { background: var(--amber-light); color: var(--amber); }
+  .profile-card.accent .card-chip { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); }
+
+  .card-avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--blue-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .profile-card.accent .card-avatar { background: rgba(255,255,255,0.12); }
+
+  .card-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 3px;
+    color: var(--navy);
+  }
+
+  .profile-card.accent .card-name { color: white; }
+
+  .card-role {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--slate);
+    margin-bottom: 14px;
+  }
+  .profile-card.accent .card-role { color: rgba(255,255,255,0.55); }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    background: var(--bg);
+    color: var(--navy);
+    font-family: 'Syne', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 4px;
+  }
+
+  .profile-card.accent .tag {
+    background: rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+  }
+
+  .card-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .status-dot {
+    width: 7px; height: 7px;
+    background: #4CAF50;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  .notif-card {
+    position: absolute;
+    bottom: 20px; left: 0;
+    background: var(--navy);
+    color: white;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 288px;
+    z-index: 5;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: -2.2s;
+    border-left: 4px solid var(--amber);
+  }
+
+  .notif-icon {
+    width: 38px; height: 38px;
+    background: var(--amber);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .notif-text { font-size: 0.8rem; line-height: 1.45; font-style: normal; font-family: 'Syne', sans-serif; }
+  .notif-text strong { font-weight: 700; display: block; font-size: 0.82rem; }
+  .notif-text span { color: rgba(255,255,255,0.6); font-size: 0.75rem; }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 100px 52px; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 3vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    max-width: 520px;
+    margin-bottom: 60px;
+  }
+
+  .section-title em {
+    font-family: 'Lora', serif;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--blue);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── STEPS ── */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 28px; right: 28px;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .step { position: relative; }
+
+  .step-num {
+    width: 56px; height: 56px;
+    background: white;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--blue);
+    margin-bottom: 22px;
+    transition: all 0.3s;
+    letter-spacing: -0.03em;
+  }
+
+  .step:hover .step-num {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+    transform: rotate(-4deg) scale(1.08);
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--slate);
+    font-style: italic;
+  }
+
+  /* ── SERVICES ── */
+  .services-section {
+    background: var(--navy);
+    padding: 100px 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Diagonal stripe accent */
+  .services-section::before {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border: 60px solid rgba(59,110,165,0.12);
+    border-radius: 50%;
+  }
+
+  .services-section::after {
+    content: '';
+    position: absolute;
+    top: 40px; left: -40px;
+    width: 200px; height: 200px;
+    border: 40px solid rgba(212,137,58,0.1);
+    border-radius: 50%;
+  }
+
+  .services-section .section-label { color: var(--amber); }
+  .services-section .section-title { color: white; max-width: 100%; margin-bottom: 12px; }
+  .services-section .section-title em { color: var(--blue-light); }
+
+  .services-sub {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 52px;
+    max-width: 460px;
+    line-height: 1.65;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 30px;
+    transition: all 0.3s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover {
+    background: rgba(59,110,165,0.12);
+    border-color: rgba(59,110,165,0.3);
+    transform: translateY(-3px);
+  }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    line-height: 1.68;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+  }
+
+  /* ── POUR QUI ── */
+  .for-who {
+    padding: 100px 52px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .for-card {
+    border-radius: 12px;
+    padding: 52px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .for-card.patient {
+    background: var(--blue-pale);
+    border: 1px solid var(--blue-light);
+  }
+
+  .for-card.volunteer {
+    background: var(--amber-light);
+    border: 1px solid #E8C090;
+  }
+
+  .for-card-num {
+    position: absolute;
+    top: 32px; right: 40px;
+    font-family: 'Syne', sans-serif;
+    font-size: 5rem;
+    font-weight: 800;
+    opacity: 0.07;
+    letter-spacing: -0.05em;
+    color: var(--navy);
+    line-height: 1;
+  }
+
+  .for-card-icon {
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .for-card-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+
+  .for-card.patient .for-card-label { color: var(--blue); }
+  .for-card.volunteer .for-card-label { color: var(--amber); }
+
+  .for-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.65rem;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+    color: var(--navy);
+  }
+
+  .for-card-text {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    font-style: italic;
+    margin-bottom: 28px;
+    color: var(--slate);
+  }
+
+  .for-card-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 34px;
+  }
+
+  .for-card-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .check-icon {
+    width: 20px; height: 20px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    flex-shrink: 0;
+    font-style: normal;
+  }
+
+  .for-card.patient .check-icon { background: var(--blue); color: white; }
+  .for-card.volunteer .check-icon { background: var(--amber); color: white; }
+
+  .btn-navy {
+    display: inline-block;
+    background: var(--navy);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+  }
+  .btn-navy:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59,110,165,0.3);
+  }
+
+  .btn-amber {
+    display: inline-block;
+    background: var(--amber);
+    color: white;
+    padding: 13px 28px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+  }
+  .btn-amber:hover {
+    background: #B8752E;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(212,137,58,0.3);
+  }
+
+  /* ── PARTENAIRE ── */
+  .partner-banner {
+    margin: 0 52px;
+    background: white;
+    border-radius: 12px;
+    padding: 52px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    border: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .partner-banner::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 5px;
+    background: var(--red);
+  }
+
+  .partner-left { max-width: 540px; }
+
+  .partner-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+
+  .partner-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 14px;
+  }
+
+  .partner-text {
+    font-size: 0.9rem;
+    line-height: 1.75;
+    color: var(--slate);
+    font-style: italic;
+  }
+
+  .partner-right {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .croix-rouge-logo {
+    width: 110px; height: 110px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    color: white;
+    box-shadow: 0 8px 32px rgba(192,57,43,0.2);
+    font-style: normal;
+  }
+
+  .partner-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--navy);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { padding: 100px 52px; }
+
+  .testimonials-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 48px;
+  }
+
+  .testimonials-header .section-title { margin-bottom: 0; }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .testi-card {
+    background: white;
+    border-radius: 10px;
+    padding: 32px;
+    border: 1px solid var(--line);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .testi-card:nth-child(2) {
+    background: var(--navy);
+    border-color: transparent;
+    transform: translateY(-8px);
+  }
+
+  .testi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(26,43,60,0.1);
+  }
+
+  .testi-card:nth-child(2):hover { transform: translateY(-12px); }
+
+  .testi-quote {
+    font-family: 'Lora', serif;
+    font-size: 3.5rem;
+    line-height: 0.7;
+    margin-bottom: 18px;
+    color: var(--blue-light);
+  }
+
+  .testi-card:nth-child(2) .testi-quote { color: rgba(255,255,255,0.2); }
+
+  .testi-text {
+    font-size: 0.92rem;
+    line-height: 1.78;
+    color: var(--slate);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testi-card:nth-child(2) .testi-text { color: rgba(255,255,255,0.65); }
+
+  .testi-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  .testi-card:nth-child(2) .testi-author { border-top-color: rgba(255,255,255,0.1); }
+
+  .testi-avatar {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .testi-info strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .testi-card:nth-child(2) .testi-info strong { color: white; }
+
+  .testi-info span {
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--slate);
+  }
+
+  .testi-card:nth-child(2) .testi-info span { color: rgba(255,255,255,0.4); }
+
+  /* ── CTA FINAL ── */
+  .cta-section {
+    margin: 0 52px 80px;
+    background: var(--blue);
+    border-radius: 14px;
+    padding: 90px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Large P.HOSPI watermark */
+  .cta-section::before {
+    content: 'P.HOSPI';
+    position: absolute;
+    bottom: -30px; right: -20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 9rem;
+    font-weight: 800;
+    color: rgba(255,255,255,0.05);
+    letter-spacing: -0.05em;
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .cta-section > * { position: relative; z-index: 1; }
+
+  .cta-section .section-label { color: rgba(255,255,255,0.5); }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: white;
+    margin-bottom: 6px;
+    line-height: 1.08;
+  }
+
+  .cta-title-italic {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+    color: rgba(255,255,255,0.7);
+    display: block;
+    margin-bottom: 28px;
+    letter-spacing: -0.01em;
+  }
+
+  .cta-subtitle {
+    font-size: 0.98rem;
+    font-style: italic;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 44px;
+    max-width: 460px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.68;
+  }
+
+  .cta-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--blue);
+    padding: 14px 32px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+  }
+  .btn-white:hover {
+    background: var(--bg);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  }
+
+  .btn-ghost {
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 52px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .footer-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--slate);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--navy); }
+
+  .footer-copy {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--line);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-14px); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.4; transform: scale(0.75); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <span class="p">P</span><span class="dot">.</span><span class="hospi">HOSPI</span>
+    </div>
+    <span class="logo-tagline">Accompagnement<br>post-hospitalisation</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">Fonctionnement</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#for-who">Pour qui</a></li>
+    <li><a href="#testi">Témoignages</a></li>
+    <li><a href="#cta" class="nav-cta">Démarrer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-shape"></div>
+
+  <div class="hero-text">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Soutenu par la Croix-Rouge Française
+    </div>
+    <h1 class="hero-title">Rentrer chez soi,</h1>
+    <span class="hero-title-italic">en toute sérénité.</span>
+    <p class="hero-subtitle">
+      Après une hospitalisation, reprendre sa vie quotidienne peut être difficile. 
+      P.HOSPI vous connecte avec des bénévoles formés pour des aides à domicile adaptées — 
+      courses, présence, ménage, accompagnement.
+    </p>
+    <div class="hero-actions">
+      <a href="#cta" class="btn-primary">Je cherche de l'aide</a>
+      <a href="#for-who" class="btn-outline">Devenir bénévole</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">3 200+</span>
+        <span class="stat-label">Personnes accompagnées</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">1 400</span>
+        <span class="stat-label">Bénévoles actifs</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">48h</span>
+        <span class="stat-label">Délai moyen d'intervention</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="card-stack">
+      <div class="profile-card main">
+        <div class="card-chip">Patient · En cours</div>
+        <div class="card-avatar">👩</div>
+        <div class="card-name">Martine, 72 ans</div>
+        <div class="card-role">Retour après chirurgie du genou</div>
+        <div class="card-tags">
+          <span class="tag">🛒 Courses</span>
+          <span class="tag">🧹 Ménage léger</span>
+          <span class="tag">🤝 Présence</span>
+        </div>
+        <div class="card-status">
+          <span class="status-dot"></span>
+          Accompagnée par Sophie
+        </div>
+      </div>
+
+      <div class="profile-card accent">
+        <div class="card-chip">Bénévole</div>
+        <div class="card-avatar">👩‍⚕️</div>
+        <div class="card-name">Sophie, 34 ans</div>
+        <div class="card-role">Disponible ce week-end</div>
+        <div class="card-tags">
+          <span class="tag">⭐ 4.9</span>
+          <span class="tag">38 missions</span>
+        </div>
+      </div>
+
+      <div class="profile-card secondary">
+        <div class="card-chip">Patient · Suivi actif</div>
+        <div class="card-avatar">👨</div>
+        <div class="card-name">Paul, 68 ans</div>
+        <div class="card-role">Post-hospitalisation cardiaque</div>
+        <div class="card-tags">
+          <span class="tag">🚗 Accompagnement</span>
+          <span class="tag">💊 Rappels</span>
+        </div>
+        <div class="card-status">
+          <span class="status-dot"></span>
+          Mission en cours
+        </div>
+      </div>
+
+      <div class="notif-card">
+        <div class="notif-icon">✅</div>
+        <div class="notif-text">
+          <strong>Mission validée</strong>
+          <span>Sophie est en route pour les courses de Martine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMENT ÇA MARCHE -->
+<section class="section" id="how">
+  <div class="section-label">Fonctionnement</div>
+  <h2 class="section-title">Simple et rapide,<br>dès votre <em>sortie de l'hôpital</em></h2>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-title">Inscription</div>
+      <p class="step-desc">Formulaire simple en ligne depuis l'hôpital ou chez vous. Un assistant social peut vous aider.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-title">Évaluation</div>
+      <p class="step-desc">Un coordinateur P.HOSPI vous contacte sous 24h pour établir un plan personnalisé.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-title">Mise en relation</div>
+      <p class="step-desc">Nous identifions le ou les bénévoles formés les plus adaptés, dans votre quartier.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-title">Suivi continu</div>
+      <p class="step-desc">Chaque intervention est suivie sur la plateforme. Le plan évolue avec votre rétablissement.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-label">Nos services</div>
+  <h2 class="section-title">Tout ce qu'il faut pour<br>rentrer <em>sereinement</em></h2>
+  <p class="services-sub">Des aides concrètes, humaines, adaptées à votre rythme de rétablissement.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🛒</span>
+      <div class="service-name">Courses & Ravitaillement</div>
+      <p class="service-desc">Faire les courses selon votre liste, livrées directement chez vous avec soin.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🤝</span>
+      <div class="service-name">Présence & Compagnie</div>
+      <p class="service-desc">Une présence amicale et bienveillante pour ne pas rester seul·e les premiers jours.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧹</span>
+      <div class="service-name">Ménage léger</div>
+      <p class="service-desc">Aides ménagères légères pour que votre domicile reste agréable pendant la convalescence.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚗</span>
+      <div class="service-name">Transport & Accompagnement</div>
+      <p class="service-desc">Accompagnement aux rendez-vous médicaux, kiné, pharmacie — avec ou sans véhicule.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💊</span>
+      <div class="service-name">Rappels & Suivi</div>
+      <p class="service-desc">Rappels médicaments et rendez-vous, coordonnés avec votre équipe soignante.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📞</span>
+      <div class="service-name">Lien avec la famille</div>
+      <p class="service-desc">Tenir vos proches informés de votre rétablissement, avec votre accord.</p>
+    </div>
+  </div>
+</section>
+
+<!-- POUR QUI -->
+<div class="for-who" id="for-who">
+  <div class="for-card patient">
+    <div class="for-card-num">01</div>
+    <span class="for-card-icon">🏠</span>
+    <div class="for-card-label">Pour les patients</div>
+    <h3 class="for-card-title">Retrouvez votre autonomie à votre rythme</h3>
+    <p class="for-card-text">Que vous sortiez d'une opération, d'une longue hospitalisation ou d'une convalescence difficile, P.HOSPI adapte l'aide à vos besoins réels.</p>
+    <ul class="for-card-list">
+      <li><span class="check-icon">✓</span> Inscription gratuite et sans engagement</li>
+      <li><span class="check-icon">✓</span> Bénévoles vérifiés et formés</li>
+      <li><span class="check-icon">✓</span> Planning flexible selon vos disponibilités</li>
+      <li><span class="check-icon">✓</span> Suivi via l'app ou par téléphone</li>
+    </ul>
+    <a href="#cta" class="btn-navy">Demander de l'aide</a>
+  </div>
+
+  <div class="for-card volunteer">
+    <div class="for-card-num">02</div>
+    <span class="for-card-icon">❤️</span>
+    <div class="for-card-label">Pour les bénévoles</div>
+    <h3 class="for-card-title">Donnez de votre temps, changez une vie</h3>
+    <p class="for-card-text">Rejoignez le réseau P.HOSPI, soutenu par la Croix-Rouge. Choisissez librement vos missions, vos horaires, votre secteur géographique.</p>
+    <ul class="for-card-list">
+      <li><span class="check-icon">✓</span> Formation complète assurée</li>
+      <li><span class="check-icon">✓</span> Missions choisies librement</li>
+      <li><span class="check-icon">✓</span> Soutien de coordinateurs dédiés</li>
+      <li><span class="check-icon">✓</span> Communauté bienveillante et solidaire</li>
+    </ul>
+    <a href="#cta" class="btn-amber">Devenir bénévole</a>
+  </div>
+</div>
+
+<!-- PARTENAIRE -->
+<div class="partner-banner">
+  <div class="partner-left">
+    <div class="partner-label">Partenaire institutionnel</div>
+    <h3 class="partner-title">Un programme soutenu par la Croix-Rouge Française</h3>
+    <p class="partner-text">
+      P.HOSPI est porté en partenariat avec la Croix-Rouge Française. Ce soutien garantit la rigueur de la sélection et de la formation des bénévoles, la coordination avec les équipes hospitalières, et une couverture nationale progressive du service.
+    </p>
+  </div>
+  <div class="partner-right">
+    <div class="croix-rouge-logo">✚</div>
+    <div class="partner-name">Croix-Rouge Française</div>
+  </div>
+</div>
+
+<!-- TÉMOIGNAGES -->
+<section class="testimonials" id="testi">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-label">Témoignages</div>
+      <h2 class="section-title">Ce qu'ils en disent</h2>
+    </div>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Après mon opération du cœur, je rentrais chez moi avec beaucoup d'appréhension. Sophie est venue dès le lendemain faire mes courses. Ça m'a enlevé un poids énorme.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#C8DBF0">👨</div>
+        <div class="testi-info">
+          <strong>Jacques, 74 ans</strong>
+          <span>Lyon · Post-chirurgie cardiaque</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Mon rôle de bénévole P.HOSPI a transformé ma retraite. Chaque mission est un moment de connexion authentique avec des personnes qui ont vraiment besoin d'aide.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:rgba(255,255,255,0.12)">👩</div>
+        <div class="testi-info">
+          <strong>Michèle, 61 ans</strong>
+          <span>Bénévole · Paris · 8 mois</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">J'habitais seule et ne voulais pas inquiéter mes enfants. Grâce à P.HOSPI, j'ai gardé mon indépendance tout en étant accompagnée. Exactement ce dont j'avais besoin.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:#F5DEC0">👵</div>
+        <div class="testi-info">
+          <strong>Andrée, 80 ans</strong>
+          <span>Bordeaux · Convalescence fracture</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="cta">
+  <div class="section-label">Prêt à commencer ?</div>
+  <h2 class="cta-title">Un retour à la maison</h2>
+  <span class="cta-title-italic">ne devrait pas être une épreuve.</span>
+  <p class="cta-subtitle">Rejoignez P.HOSPI aujourd'hui — que vous cherchiez de l'aide ou que vous souhaitiez en apporter.</p>
+  <div class="cta-btns">
+    <a href="#" class="btn-white">Je cherche de l'aide</a>
+    <a href="#" class="btn-ghost">Devenir bénévole</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-mark" style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-0.03em;">
+    <span style="color:var(--blue)">P</span><span style="color:var(--amber)">.</span><span style="color:var(--navy)">HOSPI</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#">Mentions légales</a></li>
+    <li><a href="#">Confidentialité</a></li>
+    <li><a href="#">Contact</a></li>
+    <li><a href="#">Presse</a></li>
+    <li><a href="#">Accessibilité</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 P.HOSPI · Soutenu par la Croix-Rouge Française</span>
+</footer>
+
+</body>
+</html>
